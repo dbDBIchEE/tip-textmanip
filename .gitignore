@@ -1,0 +1,7 @@
+textool
+textool.exe
+*.o
+*.i
+*.s
+build/
+*.txt
