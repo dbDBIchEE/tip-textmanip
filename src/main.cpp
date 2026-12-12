@@ -1,13 +1,21 @@
 #include <iostream>
 #include <iterator>
 #include <string>
+#include <vector>
+
+#include "textool/Cli.h"
 
 int main(int argc, char* argv[]) {
-    if (argc > 1) {
-        std::cerr << "textool: arguments received: " << argc - 1 << "\n";
+    const std::vector<std::string> args(argv + 1, argv + argc);
+
+    textool::ParseResult parsed = textool::parseArguments(args);
+    if (!parsed.operation) {
+        std::cerr << "textool: " << parsed.error << "\n";
+        return 1;
     }
 
-    const std::string text((std::istreambuf_iterator<char>(std::cin)), std::istreambuf_iterator<char>());
-    std::cout << text;
+    const std::string input((std::istreambuf_iterator<char>(std::cin)),
+                            std::istreambuf_iterator<char>());
+    std::cout << parsed.operation->apply(input);
     return 0;
 }
