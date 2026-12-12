@@ -5,3 +5,5 @@ textool.exe
 *.s
 build/
 *.txt
+*.exe
+*.ii

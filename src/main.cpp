@@ -7,8 +7,7 @@ int main(int argc, char* argv[]) {
         std::cerr << "textool: arguments received: " << argc - 1 << "\n";
     }
 
-    const std::string text((std::istreambuf_iterator<char>(std::cin)),
-                           std::istreambuf_iterator<char>());
+    const std::string text((std::istreambuf_iterator<char>(std::cin)), std::istreambuf_iterator<char>());
     std::cout << text;
     return 0;
 }
