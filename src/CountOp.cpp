@@ -15,7 +15,7 @@ std::string CountOp::apply(const std::string& text) const {
         ++words;
     }
 
-    return std::to_string(lines) + " " + std::to_string(words) + " " +
+    return "lines: " + std::to_string(lines) + ", words: " + std::to_string(words) + ", bytes: " +
            std::to_string(text.size()) + "\n";
 }
 
