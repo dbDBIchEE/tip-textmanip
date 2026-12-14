@@ -1,0 +1,12 @@
+# Инструкция по запуску
+1) В терминале зайти в корневую папку проекта: `cd . . ./tip-textmanip`
+
+2) Собрать проект:
+```
+cmake -S . -B build -G Ninja
+cmake --build build
+```
+
+3) Запуск (2 варианта):
+- `echo "Hello, World" | ./build/textool replace "1" "Q"`
+- `./build/textool count < in.txt > out.txt 2> err.txt`, затем `cat out.txt`
