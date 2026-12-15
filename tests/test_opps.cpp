@@ -14,8 +14,7 @@ int failures = 0;
 #define CHECK(condition)                                                    \
     do {                                                                    \
         if (!(condition)) {                                                 \
-            std::cerr << __FILE__ << ":" << __LINE__                        \
-                      << ": CHECK failed: " << #condition << "\n";          \
+            std::cerr << ": CHECK failed: " << #condition << "\n";          \
             ++failures;                                                     \
         }                                                                   \
     } while (false)

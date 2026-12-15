@@ -17,3 +17,11 @@ set(TEXTOOL_LOGIC_SOURCES
 add_executable(textool src/main.cpp ${TEXTOOL_LOGIC_SOURCES})
 target_include_directories(textool PRIVATE include)
 target_compile_options(textool PRIVATE -Wall -Wextra)
+
+enable_testing()
+
+add_executable(test_opps tests/test_opps.cpp ${TEXTOOL_LOGIC_SOURCES})
+target_include_directories(test_opps PRIVATE include)
+target_compile_options(test_opps PRIVATE -Wall -Wextra)
+
+add_test(NAME unit_ops COMMAND test_opps)
